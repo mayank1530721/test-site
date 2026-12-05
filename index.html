@@ -6,24 +6,258 @@
   <title>Test Cafe — Amravati</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --clr-bg: #faf6f1;
-      --clr-surface: #fff;
+      --clr-bg: #faf7f2;
+      --clr-surface: #ffffff;
       --clr-primary: #8b4c2a;
-      --clr-primary-dark: #6b3820;
+      --clr-primary-dark: #67371d;
       --clr-text: #2c2420;
       --clr-text-muted: #6e5f54;
-      --clr-accent: #d4a056;
       --clr-border: #e8ddd3;
       --font-heading: 'Fraunces', Georgia, serif;
-      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       --radius: 8px;
-      --max-w: 680px;
-      --space: 1.5rem;
+      --max-w: 720px;
     }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    html, body { overflow-x: 1
+    html, body {
+      overflow-x: clip;
+      background-color: var(--clr-bg);
+      color: var(--clr-text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    a, button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--clr-primary);
+      outline-offset: 3px;
+    }
+
+    header {
+      padding: 1.5rem 1rem;
+      border-bottom: 1px solid var(--clr-border);
+      background: var(--clr-surface);
+    }
+
+    .header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--clr-primary);
+      text-decoration: none;
+    }
+
+    nav a {
+      text-decoration: none;
+      margin-left: 1.25rem;
+      font-size: 0.95rem;
+      color: var(--clr-text-muted);
+    }
+
+    nav a:hover {
+      color: var(--clr-primary);
+    }
+
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    section {
+      padding: 3.5rem 0;
+      border-bottom: 1px solid var(--clr-border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 4.5rem 0 3.5rem;
+    }
+
+    .hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      line-height: 1.15;
+      color: var(--clr-text);
+      overflow-wrap: break-word;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.125rem;
+      color: var(--clr-text-muted);
+      max-width: 480px;
+      margin: 0 auto 2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--clr-primary);
+      color: #fff;
+      padding: 0.85rem 1.75rem;
+      border-radius: var(--radius);
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: var(--clr-primary-dark);
+    }
+
+    h2 {
+      font-family: var(--font-heading);
+      font-size: 1.75rem;
+      margin-bottom: 1.25rem;
+      color: var(--clr-text);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .menu-item {
+      background: var(--clr-surface);
+      padding: 1.25rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--clr-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .item-name {
+      font-weight: 600;
+    }
+
+    .item-price {
+      font-weight: 600;
+      color: var(--clr-primary);
+      margin-left: 1rem;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .info-card h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--clr-primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--clr-text-muted);
+      font-size: 0.9rem;
+      background: var(--clr-surface);
+      border-top: 1px solid var(--clr-border);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="#" class="brand">Test Cafe</a>
+      <nav>
+        <a href="#menu">Menu</a>
+        <a href="#info">Visit Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Freshly brewed coffee in Amravati</h1>
+      <p>Artisanal espresso, warm toasties, and a quiet spot to work or relax.</p>
+      <a href="#menu" class="btn">View Our Menu</a>
+    </section>
+
+    <section id="menu">
+      <h2>Popular Specials</h2>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <span class="item-name">Iced Hazelnut Latte</span>
+          <span class="item-price">₹180</span>
+        </div>
+        <div class="menu-item">
+          <span class="item-name">Classic Espresso</span>
+          <span class="item-price">₹120</span>
+        </div>
+        <div class="menu-item">
+          <span class="item-name">Garlic Butter Toastie</span>
+          <span class="item-price">₹150</span>
+        </div>
+        <div class="menu-item">
+          <span class="item-name">Peri-Peri Paneer Wrap</span>
+          <span class="item-price">₹190</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="info">
+      <h2>Visit & Contact</h2>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Location</h3>
+          <p>Main Road, Camp Area<br>Amravati, Maharashtra</p>
+        </div>
+        <div class="info-card">
+          <h3>Hours</h3>
+          <p>Mon – Sun: 9:00 AM – 10:00 PM</p>
+        </div>
+        <div class="info-card">
+          <h3>Contact</h3>
+          <p>Phone: +91 98765 43210<br>Email: hello@testcafe.in</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Test Cafe, Amravati. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
